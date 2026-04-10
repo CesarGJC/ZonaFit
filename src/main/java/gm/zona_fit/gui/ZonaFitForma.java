@@ -10,7 +10,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.*;
 
-@Component
+//@Component
 public class ZonaFitForma extends JFrame{
     private JPanel panelPrincipal;
     private JTable clientesTabla;
@@ -24,7 +24,7 @@ public class ZonaFitForma extends JFrame{
     private DefaultTableModel tablaModeloCliente;
     private Integer idCliente;
 
-    @Autowired
+    //@Autowired
     public ZonaFitForma(ClienteServicio clienteServicio){
         this.clienteServicio = clienteServicio;
         iniciarForma();
