@@ -44,8 +44,25 @@ public class IndexControlador {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage("Cliente guardado correctamente"));
         }
+        //Modificar Cliente
+        else{
+            this.clienteServicio.guardarCliente(this.clienteSeleccionado);
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage("Cliente modificado correctamente"));
+            this.clienteSeleccionado = null;
+        }
         PrimeFaces.current().executeInitScript("PF('ventanaModalCliente').hide()");
         PrimeFaces.current().ajax().update("forma-clientes:mensajes","forma-clientes:clientes-tabla");
         this.clienteSeleccionado = null;
+    }
+    public void eliminarCliente(){
+        logger.info("Cliente a eliminar"+this.clienteSeleccionado);
+        this.clienteServicio.eliminarCliente(this.clienteSeleccionado);
+        //Eliminar Registro de la lista
+        this.clientes.remove(this.clienteSeleccionado);
+        this.clienteSeleccionado = null;
+        FacesContext.getCurrentInstance().addMessage(null,
+            new FacesMessage("Cliente eliminado correctamente"));
+            PrimeFaces.current().ajax().update("forma-clientes:mensajes","forma-clientes:clientes-tabla");
     }
 }

@@ -25,10 +25,11 @@
                     <p:dataTable value="#{indexControlador.clientes}" var="cliente"
                                  id="clientes-tabla" widgetVar="clientesTabla">
                         <f:facet name="header">
-                            <div class="flex justify-content-center flex-wrap card-container yellow-conteiner">
+                            <div class="flex justify-content-center flex-wrap card-container border-round"
+                                 style="background-color: #b6a20f; padding: .5rem;">
                                 <div class="flex align-items-center justify-content-center
-                                w-20rem h-4rem bg-yellow-900 font-bold
-                                text-gray-900 border-round m-2">
+            w-20rem h-4rem font-bold 
+            text-gray-900 border-round m-2">
                                     <h3>Zona Fit (GYM)</h3>
                                 </div>
                             </div>
@@ -44,6 +45,28 @@
                         </p:column>
                         <p:column headerText="Membresia">
                             <h:outputText value="#{cliente.membresia}"/>
+                        </p:column>
+                        <p:column>
+                            <p:commandButton value="Editar" icon="pi pi-pencil"
+                            update=":forma-modal:cliente-ventana"
+                            process="@this"
+                            oncomplete="PF('ventanaModalCliente').show()"
+                            class="ui-button-primary"
+                            style="margin-right: .5rem;">
+                            <f:setPropertyActionListener 
+                            value="#{cliente}"
+                            target="#{indexControlador.clienteSeleccionado}"/>
+                            <p:resetInput target=":forma-modal:cliente-ventana"/>
+                        </p:commandButton>
+                        </p:column>
+                        <p:column>
+                            <p:commandButton value="Eliminar" class="ui-button-danger" icon="pi pi-trash"
+                            process="@this"
+                            oncomplete="PF('eliminarClienteVentana').show()">
+                            <f:setPropertyActionListener
+                            value="#{cliente}"
+                            target="#{indexControlador.clienteSeleccionado}"/>
+                        </p:commandButton>
                         </p:column>
                     </p:dataTable>
                 </div>
@@ -78,6 +101,13 @@
                                          class="ui-button-secondary" type="button"/>
                     </f:facet>
                 </p:dialog>
+                <p:confirmDialog widgetVar="eliminarClienteVentana"
+                    showEffect="fade" width="300" message="¿Estás seguro de querer eliminar este cliente?"
+                    header="Confirmar" severity="warn">
+                    <p:commandButton value="Si" icon="pi pi-check" process="@this" actionListener="#{indexControlador.eliminarCliente}" oncomplete="PF('eliminarClienteVentana').hide()">
+                    </p:commandButton>
+                    <p:commandButton value="No" type="button" styleClass="ui-button-secondary" icon="pi pi-times" onclick="PF('eliminarClienteVentana').hide()"/>
+                </p:confirmDialog>
             </h:form>
         </div>
 
